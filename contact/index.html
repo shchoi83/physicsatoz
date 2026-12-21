@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>상담 | 물리는 최성훈</title>
+<meta name="description" content="최성훈 물리 수업 상담 — 문자나 전화로 편하게 문의하세요.">
+<meta property="og:title" content="상담 | 물리는 최성훈">
+<meta property="og:url" content="https://www.physicsatoz.com/contact/">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .page-head { background: var(--bg-2); padding: 96px 0 72px; text-align: center; }
+  .page-head .eyebrow { color: var(--accent); font-size: 21px; font-weight: 600; }
+  .page-head h1 { font-size: clamp(48px, 8vw, 88px); font-weight: 700; letter-spacing: -0.05em; line-height: 1.05; margin-top: 8px; }
+  .page-head p { color: var(--muted); font-size: clamp(19px, 2.2vw, 24px); font-weight: 500; letter-spacing: -0.03em; margin-top: 20px; }
+
+  .contact { background: var(--bg-2); padding: 0 0 120px; }
+  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 880px; margin: 0 auto; }
+  .way {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    background: #fff; border-radius: 28px; padding: 44px 40px 40px;
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+  }
+  .way:hover { transform: scale(1.02); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08); }
+  .way:active { transform: scale(0.99); }
+  .way .icon {
+    width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center;
+    background: var(--accent); color: #fff; margin-bottom: 28px;
+  }
+  .way.call .icon { background: var(--fg); }
+  .way .icon svg { width: 28px; height: 28px; }
+  .way h2 { font-size: clamp(28px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; }
+  .way .num { font-size: 21px; font-weight: 600; color: var(--accent); letter-spacing: -0.01em; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .way.call .num { color: var(--fg-2); }
+  .way p { color: var(--muted); font-size: 17px; margin-top: 20px; flex: 1; }
+  .way .go { margin-top: 28px; font-size: 17px; color: var(--accent); font-weight: 500; }
+  .way .go::after { content: " ›"; }
+
+  .tips { max-width: 880px; margin: 0 auto; }
+  .tips h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -0.04em; margin-bottom: 28px; }
+  .tips ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tips li { background: var(--bg-2); border-radius: var(--radius); padding: 28px; }
+  .tips li b { display: block; font-size: 21px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .tips li span { color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 734px) {
+    .page-head { padding: 64px 0 48px; }
+    .contact { padding-bottom: 80px; }
+    .ways { grid-template-columns: 1fr; gap: 14px; }
+    .way { padding: 32px 28px 28px; }
+    .tips ul { grid-template-columns: 1fr; gap: 12px; }
+    .tips li { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../"><b>물리는 <span>최성훈</span></b><small>Physics A to Z</small></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../">홈</a>
+      <a href="../about/">강사 소개</a>
+      <a href="./" aria-current="page">상담</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="wrap" data-stagger="120">
+      <p class="eyebrow">Contact</p>
+      <h1>상담.</h1>
+      <p>문자나 전화로 편하게 문의하세요.</p>
+    </div>
+  </div>
+
+  <section class="contact">
+    <div class="wrap">
+      <div class="ways" data-stagger="140">
+        <a class="way sms" id="sms-link" href="sms:01048516650">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <h2>문자 보내기</h2>
+          <span class="num">010-4851-6650</span>
+          <p>문자는 24시간 보내셔도 됩니다.<br>제가 응대할 수 있는 타이밍에 회신 드리겠습니다.</p>
+          <span class="go">문자 쓰기</span>
+        </a>
+        <a class="way call" href="tel:01048516650">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <h2>전화하기</h2>
+          <span class="num">010-4851-6650</span>
+          <p>바로 이야기 나누고 싶을 때 전화 주세요.<br>통화가 어려우면 문자를 남겨 주세요.</p>
+          <span class="go">전화 걸기</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="tips" data-reveal>
+        <h2>이렇게 알려주시면 빨라요.</h2>
+        <ul>
+          <li><b>학교 · 학년</b><span>예) 세종과학고 1학년</span></li>
+          <li><b>원하는 수업</b><span>내신, 수능, 논술, 면접 등</span></li>
+          <li><b>지금 공부 상황</b><span>선행 정도, 최근 성적, 고민</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span><b>물리는 최성훈</b> · Physics A to Z</span>
+    <span>© 2026 최성훈 · physicsatoz.com</span>
+  </div>
+</footer>
+
+<script>
+  /* 문자 앱에 인사말 미리 채우기 (아이폰은 &body=, 안드로이드는 ?body=) */
+  (function () {
+    var a = document.getElementById('sms-link');
+    var body = encodeURIComponent('안녕하세요, 물리 수업 상담 문의드립니다.\n학교/학년: \n원하는 수업: ');
+    var ios = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
+    a.href = 'sms:01048516650' + (ios ? '&' : '?') + 'body=' + body;
+  })();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
