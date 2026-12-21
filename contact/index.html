@@ -34,8 +34,10 @@
   .way h2 { font-size: clamp(28px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; }
   .way .num { font-size: 21px; font-weight: 600; color: var(--accent); letter-spacing: -0.01em; margin-top: 10px; font-variant-numeric: tabular-nums; }
   .way.call .num { color: var(--fg-2); }
-  .way p { color: var(--muted); font-size: 17px; margin-top: 20px; flex: 1; }
-  .way .go { margin-top: 28px; font-size: 17px; color: var(--accent); font-weight: 500; }
+  .way p { color: var(--muted); font-size: 17px; margin-top: 20px; }
+  .way p.note { color: var(--fg); font-weight: 600; margin-top: 14px; padding: 14px 16px; background: var(--bg-2); border-radius: 14px; }
+  .way .go { margin-top: auto; padding-top: 28px; }
+  .way .go { font-size: 17px; color: var(--accent); font-weight: 500; }
   .way .go::after { content: " ›"; }
 
   .tips { max-width: 880px; margin: 0 auto; }
@@ -85,6 +87,7 @@
           <h2>문자 보내기</h2>
           <span class="num">010-4851-6650</span>
           <p>문자는 24시간 보내셔도 됩니다.<br>제가 응대할 수 있는 타이밍에 회신 드리겠습니다.</p>
+          <p class="note">상담 원하는 내용을 짧게 써주세요.<br>자세한 내용은 통화할게요.</p>
           <span class="go">문자 쓰기</span>
         </a>
         <a class="way call" href="tel:01048516650">
