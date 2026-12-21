@@ -9,81 +9,93 @@
 <meta property="og:description" content="과학고 내신 · 수능 · 논술 · 심층면접 물리">
 <meta property="og:url" content="https://www.physicsatoz.com/">
 <meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-  .hero {
-    padding: 7rem 0 6rem;
-    background: radial-gradient(ellipse at top, #1e293b 0%, var(--bg) 65%);
-    text-align: center;
-  }
-  .hero h1 { font-size: clamp(2.8rem, 8vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1.25rem; }
+  .hero { background: var(--bg-2); padding: 0; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px; min-height: calc(100vh - 52px); max-height: 860px; }
+  .hero-text { padding: 80px 0; will-change: transform, opacity; transform-origin: left center; }
+  .hero .eyebrow { color: var(--accent); font-size: clamp(17px, 2vw, 21px); font-weight: 600; }
+  .hero h1 { font-size: clamp(48px, 8vw, 96px); font-weight: 700; letter-spacing: -0.05em; line-height: 1.03; margin: 12px 0 24px; }
   .hero h1 span { color: var(--accent); }
-  .hero .tagline { font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-weight: 600; margin-bottom: 0.75rem; }
-  .hero .cred { color: var(--muted); font-size: clamp(0.95rem, 1.8vw, 1.05rem); margin-bottom: 2.5rem; }
-  .hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .hero .tagline { font-size: clamp(21px, 2.6vw, 28px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; color: var(--fg); }
+  .hero .cred { list-style: none; color: var(--muted); font-size: 17px; display: grid; gap: 2px; margin: 28px 0 36px; }
+  .hero .actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .hero-photo { position: relative; align-self: end; justify-self: center; display: flex; align-items: flex-end; }
+  .hero-photo::before { content: ""; position: absolute; left: 12%; right: -12%; top: 14%; bottom: 0; background: var(--sand); opacity: 0.45; border-radius: 28px 28px 0 0; }
+  .hero-photo img { position: relative; max-height: min(78vh, 680px); width: auto; height: auto; border-radius: 28px 28px 0 0; will-change: transform; transform-origin: bottom center; }
 
-  .subject h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
-  .subject p { color: var(--muted); font-size: 0.95rem; }
-  .subject .num { color: var(--accent); font-weight: 800; font-size: 0.85rem; margin-bottom: 0.8rem; display: block; }
+  .academy .region { color: var(--accent); font-weight: 600; font-size: 14px; }
+  .academy .name { display: block; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; margin-top: 6px; }
+  .academy .note { display: block; color: var(--muted); font-size: 15px; margin-top: 6px; }
 
-  .academy { display: flex; flex-direction: column; gap: 0.35rem; }
-  .academy .region { color: var(--accent); font-weight: 700; font-size: 0.9rem; }
-  .academy .name { font-size: 1.2rem; font-weight: 700; }
-  .academy .note { color: var(--muted); font-size: 0.9rem; }
+  .subject .num { font-size: 40px; font-weight: 700; color: var(--sand); line-height: 1; display: block; margin-bottom: 20px; letter-spacing: -0.04em; }
+  .subject h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .subject p { color: var(--muted); font-size: 15px; }
 
-  .alt { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .way { padding: 40px; }
+  .way .n { color: var(--accent); font-size: 14px; font-weight: 700; display: block; margin-bottom: 14px; }
+  .way h3 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.2; margin-bottom: 10px; }
+  .way p { color: var(--muted); font-size: 17px; }
 
-  .ways { grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; }
-  @media (max-width: 720px) { .ways { grid-template-columns: 1fr; } }
-  .way { display: grid; grid-template-columns: 44px 1fr; gap: 1rem; align-items: start; }
-  .way .icon {
-    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
-    background: rgba(96, 165, 250, 0.12); color: var(--accent);
+  .results .chips { justify-content: center; }
+  .results .chip { font-size: 19px; padding: 14px 28px; }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; min-height: 0; max-height: none; gap: 0; }
+    .hero-text { padding: 64px 0 40px; transform-origin: center top; }
+    .hero-photo img { max-height: 460px; }
+    .ways { grid-template-columns: 1fr; }
+    .way { padding: 28px; }
   }
-  .way .icon svg { width: 22px; height: 22px; }
-  .way h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
-  .way p { color: var(--muted); font-size: 0.95rem; }
-
-  .cta { text-align: center; }
-  .cta .section-lead { margin-left: auto; margin-right: auto; }
 </style>
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="./">물리는 <span>최성훈</span></a>
+    <a class="logo" href="./"><b>물리는 <span>최성훈</span></b><small>Physics A to Z</small></a>
     <nav class="nav" aria-label="주 메뉴">
       <a href="./" aria-current="page">홈</a>
       <a href="about/">강사 소개</a>
-      <a class="nav-call" href="tel:01048516650">상담 전화</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero" data-hero>
     <div class="wrap">
-      <h1>물리는 <span>최성훈</span></h1>
-      <p class="tagline">과학고 내신부터 수능 · 논술 · 심층면접까지</p>
-      <p class="cred">고려대학교 물리학과 · 고체물리학 박사과정 수료 · 前 고려대 물리학과 초빙교수</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="tel:01048516650" aria-label="전화 상담 010-4851-6650">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          010-4851-6650
-        </a>
-        <a class="btn btn-ghost" href="about/">강사 소개 보기 →</a>
+      <div class="hero-text" data-hero-text>
+        <div data-stagger="120">
+          <p class="eyebrow">Physics, from A to Z</p>
+          <h1>물리는<br><span>최성훈.</span></h1>
+          <p class="tagline">과학고 내신부터<br>수능 · 논술 · 심층면접까지.</p>
+          <ul class="cred">
+            <li>고려대학교 물리학과 · 고체물리학 박사과정 수료</li>
+            <li>前 고려대학교 물리학과 초빙교수</li>
+            <li>세종과학고 전담 강사</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="about/">강사 소개</a>
+            <a class="link-more" href="#classes">수업 중인 곳 보기</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-photo" data-reveal style="--d:300ms">
+        <img src="assets/profile-full.jpg" alt="최성훈 강사" width="1000" height="1500" data-hero-img>
       </div>
     </div>
   </section>
 
   <section id="classes">
     <div class="wrap">
-      <p class="eyebrow">Now teaching</p>
-      <h2 class="section-title">지금 수업 중인 곳</h2>
-      <p class="section-lead">아래 학원에서 수업하고 있습니다. 반 편성과 시간은 전화로 문의해 주세요.</p>
-      <div class="grid grid-4">
+      <div class="sec-head" data-reveal>
+        <span class="en">Now Teaching</span>
+        <h2>지금 수업 중인 곳.</h2>
+      </div>
+      <div class="grid grid-4" data-stagger>
         <div class="card academy"><span class="region">대치</span><span class="name">브레인밸리</span><span class="note">세종과학고 내신 물리</span></div>
         <div class="card academy"><span class="region">대전</span><span class="name">태산학원</span><span class="note">구 이강학원</span></div>
         <div class="card academy"><span class="region">성북</span><span class="name">미래탐구</span></div>
@@ -94,10 +106,12 @@
 
   <section class="alt">
     <div class="wrap">
-      <p class="eyebrow">Subjects</p>
-      <h2 class="section-title">가르치는 과목</h2>
-      <p class="section-lead">학교 시험부터 대학 입시의 마지막 관문까지, 물리가 필요한 모든 순간을 함께합니다.</p>
-      <div class="grid grid-3">
+      <div class="sec-head" data-reveal>
+        <span class="en">Subjects</span>
+        <h2>물리가 필요한<br>모든 순간에.</h2>
+        <p>학교 시험부터 대학 입시의 마지막 관문까지 함께합니다.</p>
+      </div>
+      <div class="grid grid-3" data-stagger>
         <div class="card subject"><span class="num">01</span><h3>과학고 내신 물리</h3><p>물리학Ⅰ · 물리학Ⅱ · 일반물리학</p></div>
         <div class="card subject"><span class="num">02</span><h3>일반고 내신 · 수능</h3><p>물리학Ⅰ · 물리학Ⅱ</p></div>
         <div class="card subject"><span class="num">03</span><h3>실험보고서 · R&amp;E</h3><p>소논문, 연구 주제 설정과 보고서 작성 지도</p></div>
@@ -109,65 +123,41 @@
 
   <section>
     <div class="wrap">
-      <p class="eyebrow">How we study</p>
-      <h2 class="section-title">수업은 이렇게 합니다</h2>
-      <p class="section-lead">학생들이 후기에서 가장 많이 이야기한 수업 방식입니다.</p>
-      <div class="grid ways">
-        <div class="way">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
-          <div><h3>학교 프린트 기반 내신 대비</h3><p>각 학교 수업 자료와 기출을 중심으로, 시험에 나오는 방식 그대로 준비합니다.</p></div>
-        </div>
-        <div class="way">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-          <div><h3>당일 쪽지시험</h3><p>배운 내용은 그날 바로 확인해, 모르는 부분을 쌓아두지 않습니다.</p></div>
-        </div>
-        <div class="way">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <div><h3>소수 팀 맞춤 지도</h3><p>학생 수준과 진도에 맞춰 설명의 깊이와 문제를 조절합니다.</p></div>
-        </div>
-        <div class="way">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-          <div><h3>개념부터 탄탄하게</h3><p>공식 암기가 아니라 원리를 이해하도록, 선행이 부족한 신입생도 따라올 수 있게 정리합니다.</p></div>
-        </div>
+      <div class="sec-head" data-reveal>
+        <span class="en">How We Study</span>
+        <h2>수업은 이렇게 합니다.</h2>
+      </div>
+      <div class="ways" data-stagger="120">
+        <div class="card way"><span class="n">01</span><h3>학교 프린트 기반<br>내신 대비</h3><p>각 학교 수업 자료와 기출을 중심으로, 시험에 나오는 방식 그대로 준비합니다.</p></div>
+        <div class="card way"><span class="n">02</span><h3>당일<br>쪽지시험</h3><p>배운 내용은 그날 바로 확인해, 모르는 부분을 쌓아두지 않습니다.</p></div>
+        <div class="card way"><span class="n">03</span><h3>소수 팀<br>맞춤 지도</h3><p>학생 수준과 진도에 맞춰 설명의 깊이와 문제를 조절합니다.</p></div>
+        <div class="card way"><span class="n">04</span><h3>개념부터<br>탄탄하게</h3><p>공식 암기가 아니라 원리를 이해하도록, 선행이 부족한 신입생도 따라올 수 있게 정리합니다.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="alt">
+  <section class="alt results">
     <div class="wrap">
-      <p class="eyebrow">Results</p>
-      <h2 class="section-title">함께한 학생들이 진학한 곳</h2>
-      <div class="chips" style="margin-top:1.5rem">
+      <div class="sec-head center" data-reveal>
+        <span class="en">Results</span>
+        <h2>함께한 학생들이<br>진학한 곳.</h2>
+      </div>
+      <div class="chips" data-stagger="60">
         <span class="chip">서울대</span><span class="chip">KAIST</span><span class="chip">POSTECH</span>
         <span class="chip">고려대</span><span class="chip">연세대</span><span class="chip">성균관대</span>
         <span class="chip">의대 · 약대</span>
       </div>
     </div>
   </section>
-
-  <section class="cta">
-    <div class="wrap">
-      <h2 class="section-title">수업 상담은 전화로 편하게</h2>
-      <p class="section-lead">학년, 학교, 지금 공부 상황을 알려주시면 맞는 반을 안내해 드립니다.</p>
-      <a class="btn btn-primary" href="tel:01048516650">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        010-4851-6650
-      </a>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
+    <span><b>물리는 최성훈</b> · Physics A to Z</span>
     <span>© 2026 최성훈 · physicsatoz.com</span>
-    <a href="tel:01048516650">상담 010-4851-6650</a>
   </div>
 </footer>
 
-<a class="mobile-call" href="tel:01048516650">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-  전화 상담하기
-</a>
-
+<script src="assets/site.js"></script>
 </body>
 </html>

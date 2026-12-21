@@ -7,66 +7,62 @@
 <meta name="description" content="최성훈 강사 소개 — 고려대학교 물리학과, 대학원 고체물리학 박사과정 수료, 前 고려대 물리학과 초빙교수. 과학고 내신, 수능, 논술, 심층면접 물리 지도.">
 <meta property="og:title" content="강사 소개 | 물리는 최성훈">
 <meta property="og:url" content="https://www.physicsatoz.com/about/">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
-  .page-head { padding: 4.5rem 0 3rem; background: radial-gradient(ellipse at top, #1e293b 0%, var(--bg) 70%); }
-  .profile { display: grid; grid-template-columns: 220px 1fr; gap: 3rem; align-items: center; }
-  .photo {
-    aspect-ratio: 2 / 3; border-radius: 20px; overflow: hidden;
-    background: linear-gradient(160deg, #1e293b, #0f172a); border: 1px solid var(--line);
-    display: grid; place-items: center; color: var(--muted); font-size: 0.85rem;
-  }
-  .photo img { width: 100%; height: 100%; object-fit: cover; }
-  .page-head h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
-  .page-head .en { color: var(--muted); font-weight: 500; letter-spacing: 0.04em; margin-top: 0.5rem; }
-  .page-head .intro { margin-top: 1.5rem; font-size: 1.1rem; max-width: 560px; color: #cbd5e1; }
-  .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
-  .badges span { font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(96,165,250,0.1); color: var(--accent-hover); border: 1px solid rgba(96,165,250,0.25); }
+  .page-head { background: var(--bg-2); padding: 96px 0 104px; overflow: hidden; }
+  .profile { display: grid; grid-template-columns: 300px 1fr; gap: 72px; align-items: center; }
+  .photo { position: relative; }
+  .photo::before { content: ""; position: absolute; inset: 24px -24px -24px 24px; background: var(--sand); opacity: 0.5; border-radius: 28px; }
+  .photo img { position: relative; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 28px; }
+  .page-head .eyebrow { color: var(--accent); font-size: 21px; font-weight: 600; }
+  .page-head h1 { font-size: clamp(56px, 8vw, 96px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; margin-top: 8px; }
+  .page-head .name-en { font-size: 21px; color: var(--muted); font-weight: 500; letter-spacing: -0.01em; margin-top: 10px; }
+  .page-head .intro { font-size: clamp(19px, 2.2vw, 24px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.35; max-width: 580px; margin-top: 32px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .badges span { font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 980px; background: #fff; color: var(--fg-2); }
+  .badges span:first-child { background: var(--accent); color: #fff; }
 
-  section { padding: 3.5rem 0; }
-  .block-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem; }
-  .block-title::before { content: ""; width: 4px; height: 1.1em; background: var(--accent); border-radius: 2px; }
-
-  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
-  .list { list-style: none; display: grid; gap: 0.75rem; }
-  .list li { padding-left: 1.1rem; position: relative; }
-  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
-  .muted { color: var(--muted); font-size: 0.92rem; }
-  .now li { display: flex; gap: 0.6rem; align-items: baseline; padding-left: 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.035em; margin-bottom: 24px; }
+  .card h2 small { display: block; color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .list { list-style: none; display: grid; gap: 14px; }
+  .list li { padding-left: 18px; position: relative; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .muted { color: var(--muted); font-size: 15px; }
+  .now li { display: flex; gap: 14px; align-items: baseline; padding-left: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.03em; }
   .now li::before { display: none; }
-  .now .region { color: var(--accent); font-weight: 700; font-size: 0.9rem; min-width: 2.2rem; }
+  .now .region { color: var(--accent); font-weight: 600; font-size: 14px; min-width: 2rem; }
+  .now .muted { font-weight: 400; letter-spacing: -0.02em; }
 
-  /* 연도 타임라인 */
-  .tl { list-style: none; position: relative; }
-  .tl::before { content: ""; position: absolute; left: 7.5rem; top: 0.4rem; bottom: 0.4rem; width: 1px; background: var(--line); }
-  .tl > li { display: grid; grid-template-columns: 7.5rem 1fr; padding-bottom: 1.75rem; position: relative; }
-  .tl > li:last-child { padding-bottom: 0; }
-  .tl .year { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; padding-right: 1.5rem; text-align: right; font-size: 0.95rem; padding-top: 0.05rem; }
-  .tl .body { padding-left: 1.75rem; position: relative; }
-  .tl .body::before { content: ""; position: absolute; left: -5px; top: 0.5rem; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
-  .tl strong { display: block; font-size: 1.05rem; }
-  .tl .body > span { display: block; color: var(--muted); font-size: 0.93rem; margin-top: 0.15rem; }
-  .tl .body ul { list-style: none; display: grid; gap: 0.35rem; }
+  /* 연도 목록 */
+  .tl { list-style: none; }
+  .tl > li { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 32px 0; border-top: 1px solid var(--line); }
+  .tl > li:last-child { border-bottom: 1px solid var(--line); }
+  .tl .year { font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: -0.04em; color: var(--accent); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .tl .year.etc { color: var(--muted); font-size: 21px; }
+  .tl strong { display: block; font-size: 21px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.3; }
+  .tl .body > span { display: block; color: var(--muted); font-size: 17px; margin-top: 6px; }
+  .tl .body ul { list-style: none; display: grid; gap: 10px; }
   .tl .body ul li strong { display: inline; }
 
-  details { margin-top: 0.6rem; }
-  summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; list-style: none; display: inline-flex; gap: 0.35rem; align-items: center; }
+  details { margin-top: 16px; }
+  summary { cursor: pointer; color: var(--accent); font-size: 17px; list-style: none; display: inline-flex; gap: 6px; align-items: center; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "＋"; font-size: 0.8rem; }
+  summary::after { content: "＋"; font-size: 14px; }
   details[open] summary::after { content: "－"; }
-  summary:hover { color: var(--fg); }
-  details .chips { margin-top: 0.75rem; }
-  details .chip { font-size: 0.85rem; padding: 0.35rem 0.8rem; font-weight: 500; }
+  summary:hover { text-decoration: underline; }
+  details .chips { margin-top: 14px; }
+  details .chip { font-size: 14px; padding: 6px 14px; font-weight: 500; }
 
-  @media (max-width: 720px) {
-    .profile { grid-template-columns: 1fr; gap: 1.75rem; }
-    .photo { width: 150px; }
-    .tl::before { left: 0.25rem; }
-    .tl > li { grid-template-columns: 1fr; padding-left: 1.5rem; }
-    .tl .year { text-align: left; padding: 0 0 0.2rem; }
-    .tl .body { padding-left: 0; }
-    .tl .body::before { left: calc(-1.5rem + 0.25rem - 5px); top: -1.35rem; }
+  @media (max-width: 760px) {
+    .page-head { padding: 64px 0 72px; }
+    .profile { grid-template-columns: 1fr; gap: 48px; }
+    .photo { width: 200px; }
+    .two-col { grid-template-columns: 1fr; }
+    .tl > li { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
+    .tl strong { font-size: 19px; }
   }
 </style>
 </head>
@@ -74,11 +70,10 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="../">물리는 <span>최성훈</span></a>
+    <a class="logo" href="../"><b>물리는 <span>최성훈</span></b><small>Physics A to Z</small></a>
     <nav class="nav" aria-label="주 메뉴">
       <a href="../">홈</a>
       <a href="./" aria-current="page">강사 소개</a>
-      <a class="nav-call" href="tel:01048516650">상담 전화</a>
     </nav>
   </div>
 </header>
@@ -86,14 +81,14 @@
 <main>
   <div class="page-head">
     <div class="wrap profile">
-      <div class="photo">
+      <div class="photo" data-reveal style="--d:200ms">
         <img src="../assets/profile.jpg" alt="최성훈 강사 프로필 사진" width="800" height="1200">
       </div>
-      <div>
+      <div data-stagger="110">
         <p class="eyebrow">About</p>
         <h1>최성훈</h1>
-        <p class="en">Seonghun Choi · 물리 강사</p>
-        <p class="intro">고체물리학을 연구하고 대학에서 일반물리를 가르치던 경험으로, 과학고 내신부터 수능 · 논술 · 심층면접까지 학생이 만나는 모든 물리 시험을 지도합니다.</p>
+        <p class="name-en">Seonghun Choi</p>
+        <p class="intro">고체물리학을 연구하고 대학에서 일반물리를 가르치던 경험으로, 학생이 만나는 모든 물리 시험을 지도합니다.</p>
         <div class="badges">
           <span>고려대 물리학과</span><span>고체물리학 박사과정 수료</span><span>前 고려대 초빙교수</span><span>과학고 전담</span>
         </div>
@@ -102,9 +97,9 @@
   </div>
 
   <section>
-    <div class="wrap two-col">
+    <div class="wrap two-col" data-stagger="120">
       <div class="card">
-        <h2 class="block-title">지금 수업 중</h2>
+        <h2><small>Now</small>지금 수업 중</h2>
         <ul class="list now">
           <li><span class="region">대치</span><span>브레인밸리 <span class="muted">· 세종과학고 전담</span></span></li>
           <li><span class="region">대전</span><span>태산학원 <span class="muted">· 구 이강학원</span></span></li>
@@ -113,7 +108,7 @@
         </ul>
       </div>
       <div class="card">
-        <h2 class="block-title">강의 과목</h2>
+        <h2><small>Subjects</small>강의 과목</h2>
         <ul class="list">
           <li>과학고 내신 물리 <span class="muted">— 물리학Ⅰ · Ⅱ · 일반물리학</span></li>
           <li>일반고 내신 및 수능 물리 <span class="muted">— 물리학Ⅰ · Ⅱ</span></li>
@@ -125,112 +120,91 @@
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section class="alt">
     <div class="wrap">
-      <div class="card">
-        <h2 class="block-title">경력</h2>
-        <ol class="tl">
-          <li>
-            <span class="year">2022 –</span>
-            <div class="body">
-              <strong>브레인밸리 세종과학고 전담 강사</strong>
-            </div>
-          </li>
-          <li>
-            <span class="year">2019 – 2022</span>
-            <div class="body">
-              <strong>명인학원 강사</strong>
-              <span>대치 · 분당 · 천안 · 대전 · 사직</span>
-            </div>
-          </li>
-          <li>
-            <span class="year">2019 – 2021</span>
-            <div class="body">
-              <strong>아우라에듀 물리학 대표 강사</strong>
-              <span>세종과학고 · 한성과학고</span>
-            </div>
-          </li>
-          <li>
-            <span class="year">그 외</span>
-            <div class="body">
-              <ul>
-                <li><strong>대치명인 입시센터 이공계 자기소개서 전담</strong></li>
-                <li><strong>스카이에듀 공교육 지원</strong></li>
-                <li><strong>대치 대찬학원 · 새움학원</strong> <span class="muted">일반고 내신</span></li>
-                <li><strong>대치 ida입시연구소</strong> <span class="muted">심층면접</span></li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <span class="year">2009 – 2017</span>
-            <div class="body">
-              <ul>
-                <li><strong>고려대학교 물리학과 초빙교수</strong></li>
-                <li><strong>고려대학교 일반물리학 및 실험 강사 · 채점장</strong></li>
-              </ul>
-              <details>
-                <summary>같은 기간 출강 학원</summary>
-                <div class="chips">
-                  <span class="chip">부천 성원학원</span><span class="chip">과천 이룸학원</span><span class="chip">분당 반석학원</span>
-                  <span class="chip">성북 매스홀릭</span><span class="chip">금호 스터디메이트</span><span class="chip">은평 최경희논술</span>
-                </div>
-              </details>
-            </div>
-          </li>
-        </ol>
+      <div class="sec-head" data-reveal>
+        <span class="en">Career</span>
+        <h2>경력.</h2>
       </div>
+      <ol class="tl" data-stagger="80">
+        <li>
+          <span class="year">2022 –</span>
+          <div class="body"><strong>브레인밸리 세종과학고 전담 강사</strong></div>
+        </li>
+        <li>
+          <span class="year">2019 – 2022</span>
+          <div class="body"><strong>명인학원 강사</strong><span>대치 · 분당 · 천안 · 대전 · 사직</span></div>
+        </li>
+        <li>
+          <span class="year">2019 – 2021</span>
+          <div class="body"><strong>아우라에듀 물리학 대표 강사</strong><span>세종과학고 · 한성과학고</span></div>
+        </li>
+        <li>
+          <span class="year">2009 – 2017</span>
+          <div class="body">
+            <ul>
+              <li><strong>고려대학교 물리학과 초빙교수</strong></li>
+              <li><strong>고려대학교 일반물리학 및 실험 강사 · 채점장</strong></li>
+            </ul>
+            <details>
+              <summary>같은 기간 출강 학원</summary>
+              <div class="chips">
+                <span class="chip">부천 성원학원</span><span class="chip">과천 이룸학원</span><span class="chip">분당 반석학원</span>
+                <span class="chip">성북 매스홀릭</span><span class="chip">금호 스터디메이트</span><span class="chip">은평 최경희논술</span>
+              </div>
+            </details>
+          </div>
+        </li>
+        <li>
+          <span class="year etc">그 외</span>
+          <div class="body">
+            <ul>
+              <li><strong>대치명인 입시센터 이공계 자기소개서 전담</strong></li>
+              <li><strong>스카이에듀 공교육 지원</strong></li>
+              <li><strong>대치 대찬학원 · 새움학원</strong> <span class="muted">일반고 내신</span></li>
+              <li><strong>대치 ida입시연구소</strong> <span class="muted">심층면접</span></li>
+            </ul>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section>
     <div class="wrap">
-      <div class="card">
-        <h2 class="block-title">학력</h2>
-        <ol class="tl">
-          <li>
-            <span class="year">2019</span>
-            <div class="body"><strong>고려대학교 대학원 물리학과 박사과정 수료</strong><span>고체물리학 (Condensed Matter Physics) · 수료 후 연구원</span></div>
-          </li>
-          <li>
-            <span class="year">2013</span>
-            <div class="body"><strong>고려대학교 대학원 물리학과 박사과정 입학</strong><span>고체물리학</span></div>
-          </li>
-          <li>
-            <span class="year">2010</span>
-            <div class="body"><strong>고려대학교 대학원 물리학과 석사과정 입학</strong></div>
-          </li>
-          <li>
-            <span class="year">2002</span>
-            <div class="body"><strong>고려대학교 물리학과 입학</strong></div>
-          </li>
-        </ol>
+      <div class="sec-head" data-reveal>
+        <span class="en">Education</span>
+        <h2>학력.</h2>
       </div>
-    </div>
-  </section>
-
-  <section style="text-align:center">
-    <div class="wrap">
-      <h2 class="section-title">수업이 궁금하다면</h2>
-      <p class="section-lead" style="margin-left:auto;margin-right:auto">학년과 학교를 알려주시면 맞는 반을 안내해 드립니다.</p>
-      <a class="btn btn-primary" href="tel:01048516650">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        010-4851-6650
-      </a>
+      <ol class="tl" data-stagger="80">
+        <li>
+          <span class="year">2019</span>
+          <div class="body"><strong>고려대학교 대학원 물리학과 박사과정 수료</strong><span>고체물리학 (Condensed Matter Physics) · 수료 후 연구원</span></div>
+        </li>
+        <li>
+          <span class="year">2013</span>
+          <div class="body"><strong>고려대학교 대학원 물리학과 박사과정 입학</strong><span>고체물리학</span></div>
+        </li>
+        <li>
+          <span class="year">2010</span>
+          <div class="body"><strong>고려대학교 대학원 물리학과 석사과정 입학</strong></div>
+        </li>
+        <li>
+          <span class="year">2002</span>
+          <div class="body"><strong>고려대학교 물리학과 입학</strong></div>
+        </li>
+      </ol>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
+    <span><b>물리는 최성훈</b> · Physics A to Z</span>
     <span>© 2026 최성훈 · physicsatoz.com</span>
-    <a href="tel:01048516650">상담 010-4851-6650</a>
   </div>
 </footer>
 
-<a class="mobile-call" href="tel:01048516650">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-  전화 상담하기
-</a>
-
+<script src="../assets/site.js"></script>
 </body>
 </html>
